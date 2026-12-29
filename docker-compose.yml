@@ -1,0 +1,18 @@
+services:
+  instaloader-web:
+    build: .
+    container_name: instaloader-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      COOKIE_SECURE: "0"
+    ports:
+      # Bound to localhost: access via SSH tunnel or a private VPN only.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
